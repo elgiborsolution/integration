@@ -1,0 +1,15 @@
+# elgiborsolution integration
+
+Nightly integration tests for elgiborsolution Laravel packages: one Laravel 12 app (`app/`) that installs
+all packages together and runs a feature suite against MySQL 8.4 and PostgreSQL 16, with
+`ELGIBOR_RESPONSE_ENVELOPE` off and on.
+
+- `packages.txt` - package repos and the branch under test (installed from `pkgs/` via a composer path repo);
+  attachments, documents and support come from Packagist.
+- `run.sh refresh` - snapshot the branches into `pkgs/`, `composer update`, copy new migrations of publish-only packages.
+- `run.sh mysql|pgsql [phpunit args]` - fresh DB, raw package migrate (findings in `logs/migrate-raw-*.log`),
+  migrate (with `overrides/migrations` only if the raw migrate fails, or `OVERRIDES=1`), then phpunit.
+
+CI (`.github/workflows/integration.yml`) runs nightly, on demand (workflow_dispatch) and on PRs, cloning each
+package's `main` (`master` for loki-logging) from GitHub. Locally the harness runs in podman
+(`docker/Containerfile`); `EXTRA_XENV="-e ELGIBOR_RESPONSE_ENVELOPE=true" ./run.sh pgsql` for envelope on.
