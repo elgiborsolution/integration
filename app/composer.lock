@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "201f76391f01ad5ff75d5560709db90f",
+    "content-hash": "c14138b9453aebe43bef9fe6e938afdd",
     "packages": [
         {
             "name": "brick/math",
@@ -997,11 +997,11 @@
         },
         {
             "name": "e-solution/laravel-approval-flow",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-approval-flow",
-                "reference": "df85766897f71d077aedccfb215607fc6e4ca81e"
+                "reference": "e8196877afb367ac837a7fbb20b4426f7549d575"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1140,11 +1140,11 @@
         },
         {
             "name": "elgibor-solution/laravel-2fa",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-2fa",
-                "reference": "248c030d279959f2cb7c887b8abd3045fd79de33"
+                "reference": "95196693d8cf3aa442b74e755bf89139c2ad7fab"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1210,11 +1210,11 @@
         },
         {
             "name": "elgibor-solution/laravel-accounting",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-accounting",
-                "reference": "a3d7b2e0da56c4c63dab348743cacff01d2a44d4"
+                "reference": "0a57d826f1e6b265ca24ca575e7149a486fce543"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1284,17 +1284,11 @@
         },
         {
             "name": "elgibor-solution/laravel-attachments",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-attachments.git",
-                "reference": "6d8d798ab265d5e7cf8487430d0fa7ef1d338613"
-            },
+            "version": "1.x-dev",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-attachments/zipball/6d8d798ab265d5e7cf8487430d0fa7ef1d338613",
-                "reference": "6d8d798ab265d5e7cf8487430d0fa7ef1d338613",
-                "shasum": ""
+                "type": "path",
+                "url": "../pkgs/laravel-attachments",
+                "reference": "8db840bef70a01109da8219f95989341ce88b5cb"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1327,13 +1321,13 @@
             },
             "type": "library",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
                 "laravel": {
                     "providers": [
                         "ElgiborSolution\\Attachments\\AttachmentsServiceProvider"
                     ]
-                },
-                "branch-alias": {
-                    "dev-main": "1.x-dev"
                 }
             },
             "autoload": {
@@ -1341,7 +1335,32 @@
                     "ElgiborSolution\\Attachments\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "ElgiborSolution\\Attachments\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "bench": [
+                    "phpunit --group performance --no-coverage"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "lint": [
+                    "@php vendor/bin/esol-lint readme README.md",
+                    "@php vendor/bin/esol-lint money src"
+                ],
+                "openapi": [
+                    "php tools/openapi.php"
+                ],
+                "openapi:check": [
+                    "php tools/openapi.php --check"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -1353,20 +1372,18 @@
                 "laravel",
                 "uploads"
             ],
-            "support": {
-                "issues": "https://github.com/elgiborsolution/laravel-attachments/issues",
-                "source": "https://github.com/elgiborsolution/laravel-attachments/tree/1.0.0"
-            },
-            "time": "2026-12-27T02:20:25+00:00",
-            "published-time": "2026-12-27T05:46:34+00:00"
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "elgibor-solution/laravel-authentication",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-auth",
-                "reference": "ee4c7988b9f71a16ed172a2a3ddaae35409d8662"
+                "reference": "a2a99fdf01ca0e9485cb57b221cc9694a33e9b96"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1433,11 +1450,11 @@
         },
         {
             "name": "elgibor-solution/laravel-botpress",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-botpress",
-                "reference": "f1c77fee87ea939d930ebbfaf46133709868218f"
+                "reference": "3c19bfd6a3a31f0f35c42856b0c824e5ae108b80"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1508,11 +1525,11 @@
         },
         {
             "name": "elgibor-solution/laravel-chatwoot",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-chatwoot",
-                "reference": "9ddc61d7cf47284e210d9aa575730087832653e5"
+                "reference": "aa8f79fe633eec251f247a88a90a9973da1cde2f"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1577,11 +1594,11 @@
         },
         {
             "name": "elgibor-solution/laravel-database-encryption",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-database-encryption",
-                "reference": "f4e52682935cbb4a169201e81bec1c866152f8a1"
+                "reference": "0211dc7870e336d94221230fbf836e5dde3dc1fd"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1644,11 +1661,11 @@
         },
         {
             "name": "elgibor-solution/laravel-delivery-gosend",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-delivery-gosend",
-                "reference": "dbfb6ea925f23fcda1c07d82e6d644672bb2b66f"
+                "reference": "358fc72a885417b3821451bad5989c5e894da4e2"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1730,17 +1747,11 @@
         },
         {
             "name": "elgibor-solution/laravel-documents",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-documents.git",
-                "reference": "bdce7b941611c159ec07e73e879759763d05fd74"
-            },
+            "version": "1.x-dev",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-documents/zipball/bdce7b941611c159ec07e73e879759763d05fd74",
-                "reference": "bdce7b941611c159ec07e73e879759763d05fd74",
-                "shasum": ""
+                "type": "path",
+                "url": "../pkgs/laravel-documents",
+                "reference": "8c02bee6452f5bce874becc13cbc7b57101541d0"
             },
             "require": {
                 "chillerlan/php-qrcode": "^5.0",
@@ -1778,16 +1789,16 @@
             },
             "type": "library",
             "extra": {
-                "laravel": {
-                    "aliases": {
-                        "Documents": "ElgiborSolution\\Documents\\Facades\\Documents"
-                    },
-                    "providers": [
-                        "ElgiborSolution\\Documents\\DocumentsServiceProvider"
-                    ]
-                },
                 "branch-alias": {
                     "dev-main": "1.x-dev"
+                },
+                "laravel": {
+                    "providers": [
+                        "ElgiborSolution\\Documents\\DocumentsServiceProvider"
+                    ],
+                    "aliases": {
+                        "Documents": "ElgiborSolution\\Documents\\Facades\\Documents"
+                    }
                 }
             },
             "autoload": {
@@ -1795,7 +1806,32 @@
                     "ElgiborSolution\\Documents\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "ElgiborSolution\\Documents\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit --exclude-group performance"
+                ],
+                "bench": [
+                    "phpunit --group performance"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "lint": [
+                    "@php vendor/bin/esol-lint readme README.md",
+                    "@php vendor/bin/esol-lint money src/Data src/Support"
+                ],
+                "openapi": [
+                    "php tools/openapi.php"
+                ],
+                "openapi:check": [
+                    "php tools/openapi.php --check"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -1818,20 +1854,18 @@
                 "receipt",
                 "terbilang"
             ],
-            "support": {
-                "issues": "https://github.com/elgiborsolution/laravel-documents/issues",
-                "source": "https://github.com/elgiborsolution/laravel-documents/tree/1.0.0"
-            },
-            "time": "2026-12-27T02:41:04+00:00",
-            "published-time": "2026-12-27T05:44:44+00:00"
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "elgibor-solution/laravel-email",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-email",
-                "reference": "b195f23ca070fae4e45c7e80ae78169257c999af"
+                "reference": "a01a94a7dd57526ee30ca729b36efa2c91dae638"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1899,11 +1933,11 @@
         },
         {
             "name": "elgibor-solution/laravel-form-builder",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-form-builder",
-                "reference": "d2630573c590cb4d304304a64da90844a8ee1a60"
+                "reference": "e3f88f5114995cd24b203ea41310b07ed358fee6"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -1970,11 +2004,11 @@
         },
         {
             "name": "elgibor-solution/laravel-inventory",
-            "version": "dev-master",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-inventory",
-                "reference": "f489a0d7537f6817b5edb664ad52d897f8cbf33a"
+                "reference": "5af298e55adf75e7f338e67791f468589e56eca3"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.2",
@@ -2072,11 +2106,11 @@
         },
         {
             "name": "elgibor-solution/laravel-loki-logging",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-loki-logging",
-                "reference": "e49173d060705a310f96f11fdd7f0ce09dc457f4"
+                "reference": "a775172ef4df6066342e8a3c89fe768fa5f08330"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -2148,11 +2182,11 @@
         },
         {
             "name": "elgibor-solution/laravel-payment-bca",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-payment-bca",
-                "reference": "1692a5c759dbf9d619f28a8257b6e7770d198f8d"
+                "reference": "60c7f2ff2c559f5b2c43bc674fc5009e6653cf2f"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -2211,11 +2245,11 @@
         },
         {
             "name": "elgibor-solution/laravel-payment-bni",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-payment-bni",
-                "reference": "47303f94cbf2da2074785ca88fae92722803915f"
+                "reference": "f48a10c5ccf909c291425a0a535e3d01815aeb78"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -2284,11 +2318,11 @@
         },
         {
             "name": "elgibor-solution/laravel-payment-bri",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-payment-bri",
-                "reference": "b119afeac0c25baac6c99299a550f938bbb2bc2e"
+                "reference": "9418b256268467be0426dedacb24e78d3f210ba1"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",
@@ -2356,11 +2390,11 @@
         },
         {
             "name": "elgibor-solution/laravel-report-builder",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-report-builder",
-                "reference": "582e83274a404c38e21df9d3bc5d1abc3102705d"
+                "reference": "9c1d0ac5ebc3ddd9476e4615a06ecd4f163a5623"
             },
             "require": {
                 "dragonmantank/cron-expression": "^3.0|^4.0",
@@ -2456,17 +2490,11 @@
         },
         {
             "name": "elgibor-solution/laravel-support",
-            "version": "1.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-support.git",
-                "reference": "e7c567e329d74d7707c81c1bf10dcc3935c32708"
-            },
+            "version": "1.x-dev",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-support/zipball/e7c567e329d74d7707c81c1bf10dcc3935c32708",
-                "reference": "e7c567e329d74d7707c81c1bf10dcc3935c32708",
-                "shasum": ""
+                "type": "path",
+                "url": "../pkgs/laravel-support",
+                "reference": "7d548f6ff133bb93ac7a304e9f9b53f1927cb101"
             },
             "require": {
                 "illuminate/auth": "^12.0|^13.0",
@@ -2494,13 +2522,13 @@
             ],
             "type": "library",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
                 "laravel": {
                     "providers": [
                         "ElgiborSolution\\Support\\SupportServiceProvider"
                     ]
-                },
-                "branch-alias": {
-                    "dev-main": "1.x-dev"
                 }
             },
             "autoload": {
@@ -2508,7 +2536,25 @@
                     "ElgiborSolution\\Support\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "ElgiborSolution\\Support\\Tests\\": "tests/"
+                },
+                "files": [
+                    "tests/Fakes/tenancy.php"
+                ]
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "lint": [
+                    "@php bin/esol-lint readme README.md"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -2520,20 +2566,18 @@
                 "numbering",
                 "tenancy"
             ],
-            "support": {
-                "issues": "https://github.com/elgiborsolution/laravel-support/issues",
-                "source": "https://github.com/elgiborsolution/laravel-support/tree/1.2.0"
-            },
-            "time": "2026-12-27T02:26:28+00:00",
-            "published-time": "2026-12-27T02:26:36+00:00"
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "elgibor-solution/laravel-whatsapp-meta",
-            "version": "dev-master",
+            "version": "dev-ci-harness",
             "dist": {
                 "type": "path",
                 "url": "../pkgs/laravel-whatsapp",
-                "reference": "f9c438c5b928cc6f0539019a9f8305b42d986bbc"
+                "reference": "832cb12b3f40eeaeb229767765e9d2bea2f6312b"
             },
             "require": {
                 "elgibor-solution/laravel-support": "^1.1",

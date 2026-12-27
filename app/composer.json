@@ -112,7 +112,12 @@
       "type": "path",
       "url": "../pkgs/*",
       "options": {
-        "symlink": false
+        "symlink": false,
+        "versions": {
+          "elgibor-solution/laravel-support": "1.x-dev",
+          "elgibor-solution/laravel-attachments": "1.x-dev",
+          "elgibor-solution/laravel-documents": "1.x-dev"
+        }
       }
     }
   ]

@@ -15,3 +15,6 @@ laravel-botpress origin/main
 laravel-delivery-gosend origin/main
 laravel-email origin/main
 laravel-loki-logging origin/master
+laravel-support origin/main
+laravel-attachments origin/main
+laravel-documents origin/main
