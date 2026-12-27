@@ -1,0 +1,8 @@
+app/vendor/
+logs/
+pkgs/
+app/storage/oauth-*.key
+.harness.lock
+app/storage/fonts/
+app/.env
+app/storage/framework/testing-bni-pub.pem

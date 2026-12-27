@@ -1,0 +1,17 @@
+laravel-auth origin/main
+laravel-2fa origin/main
+laravel-accounting origin/main
+laravel-inventory origin/main
+laravel-approval-flow origin/main
+laravel-form-builder origin/main
+laravel-report-builder origin/main
+laravel-database-encryption origin/main
+laravel-payment-bni origin/main
+laravel-payment-bri origin/main
+laravel-payment-bca origin/main
+laravel-whatsapp origin/main
+laravel-chatwoot origin/main
+laravel-botpress origin/main
+laravel-delivery-gosend origin/main
+laravel-email origin/main
+laravel-loki-logging origin/master
