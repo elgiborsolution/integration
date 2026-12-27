@@ -1,0 +1,73 @@
+name: integration
+
+on:
+  schedule:
+    - cron: '0 19 * * *' # 02:00 WIB
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.db }} / envelope ${{ matrix.envelope }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [mysql, pgsql]
+        envelope: ['off', 'on']
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: secret, MYSQL_DATABASE: app }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin -h127.0.0.1 -uroot -psecret ping" --health-interval=5s --health-timeout=5s --health-retries=30
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: secret, POSTGRES_DB: app }
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_CONNECTION: ${{ matrix.db }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: ${{ matrix.db == 'mysql' && '3306' || '5432' }}
+      DB_USERNAME: ${{ matrix.db == 'mysql' && 'root' || 'postgres' }}
+      DB_DATABASE: app
+      DB_PASSWORD: secret
+      ELGIBOR_RESPONSE_ENVELOPE: ${{ matrix.envelope == 'on' && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, gd, intl, mbstring, pdo_mysql, pdo_pgsql, sodium, zip, exif, pcntl
+          tools: composer:v2
+          coverage: none
+      - id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ hashFiles('app/composer.lock') }}
+          restore-keys: composer-
+      - name: Snapshot package main branches + composer update
+        run: ./run.sh refresh
+      - name: App key
+        run: cp app/.env.example app/.env && cd app && php artisan key:generate --no-ansi
+      - name: Raw migrate, migrate, phpunit
+        run: ./run.sh ${{ matrix.db }}
+      - name: Package SHAs + raw-migrate findings
+        if: always()
+        run: |
+          cat pkgs/SHAS.txt || true
+          echo '--- raw migrate (no overrides) ---'; tail -n 30 logs/migrate-raw-${{ matrix.db }}.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.db }}-envelope-${{ matrix.envelope }}
+          path: logs/

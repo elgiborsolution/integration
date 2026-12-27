@@ -5,7 +5,7 @@ all packages together and runs a feature suite against MySQL 8.4 and PostgreSQL 
 `ELGIBOR_RESPONSE_ENVELOPE` off and on.
 
 - `packages.txt` - package repos and the branch under test (installed from `pkgs/` via a composer path repo);
-  attachments, documents and support come from Packagist.
+  support, attachments and documents get version 1.x-dev via the path repo `versions` option.
 - `run.sh refresh` - snapshot the branches into `pkgs/`, `composer update`, copy new migrations of publish-only packages.
 - `run.sh mysql|pgsql [phpunit args]` - fresh DB, raw package migrate (findings in `logs/migrate-raw-*.log`),
   migrate (with `overrides/migrations` only if the raw migrate fails, or `OVERRIDES=1`), then phpunit.
