@@ -20,3 +20,11 @@ version), checks that a second run writes nothing, then runs the README migrate 
 workflow-seeder steps and the generated tests (`tests/Feature/Modules`) on SQLite, MySQL 8.4 and PostgreSQL 16, envelope
 off and on. Locally: `./salesman-pilot.sh setup`, then `./salesman-pilot.sh sqlite|mysql|pgsql` (database `pilot`
 in the harness containers; lock with `flock -o .harness.lock`).
+
+`report-pilot.sh` (F3 pilot, CI job `report-pilot`): the same for a read-only report. A fresh laravel-starter (main, its
+`composer.lock`, plus `laravel-module-kit:^1.1` because `kind: report` needs 1.1) gets the BK source tables, models,
+factories and seeder from laravel-module-kit's `fixture/` (they stand for the app's existing tables), generates
+`summary-bk.yaml` (`tests/Fixtures/specs/` of the installed kit), checks that a second run writes nothing, then runs
+migrate / sync-permissions / sync-menu / `SummaryBkSeeder` and the generated tests on SQLite, MySQL 8.4 and
+PostgreSQL 16, envelope off and on. Locally: `./report-pilot.sh setup`, then `./report-pilot.sh sqlite|mysql|pgsql`
+(database `report_pilot`, app in `pilot-report/`). It runs outside `app/` (the harness `RouteSurfaceTest` allow-list is unchanged) and also runs the starter's own `RouteSurfaceTest`: the generated report routes all sit behind `auth:api`, so they need no allow-list entry.

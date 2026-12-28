@@ -123,3 +123,55 @@ jobs:
         with:
           name: logs-salesman-pilot-${{ matrix.db }}-envelope-${{ matrix.envelope }}
           path: logs/
+
+  report-pilot:
+    # F3 pilot: a fresh laravel-starter (main, its composer.lock + module-kit ^1.1) generates the read-only
+    # summary-bk.yaml report (kind: report) over module-kit's fixture source tables, checks the re-run is a no-op,
+    # then migrates, syncs permissions + menu, seeds the fixture data and runs the generated tests. See report-pilot.sh.
+    name: report pilot / ${{ matrix.db }} / envelope ${{ matrix.envelope }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [sqlite, mysql, pgsql]
+        envelope: ['off', 'on']
+    services:
+      mysql:
+        image: ${{ matrix.db == 'mysql' && 'mysql:8.4' || '' }}
+        env: { MYSQL_ROOT_PASSWORD: secret, MYSQL_DATABASE: app }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin -h127.0.0.1 -uroot -psecret ping" --health-interval=5s --health-timeout=5s --health-retries=30
+      postgres:
+        image: ${{ matrix.db == 'pgsql' && 'postgres:16-alpine' || '' }}
+        env: { POSTGRES_PASSWORD: secret, POSTGRES_DB: app }
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_CONNECTION: ${{ matrix.db }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: ${{ matrix.db == 'mysql' && '3306' || '5432' }}
+      DB_USERNAME: ${{ matrix.db == 'mysql' && 'root' || 'postgres' }}
+      DB_PASSWORD: secret
+      ELGIBOR_RESPONSE_ENVELOPE: ${{ matrix.envelope == 'on' && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, gd, intl, mbstring, pdo_sqlite, pdo_mysql, pdo_pgsql, sodium, zip, exif, pcntl
+          tools: composer:v2
+          coverage: none
+      - name: Fresh starter, composer install, module-kit ^1.1, fixture source tables, generate (re-run must be a no-op)
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+        run: ./report-pilot.sh setup
+      - name: Migrate, sync permissions + menu, fixture seeder, generated tests
+        run: ./report-pilot.sh ${{ matrix.db }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-report-pilot-${{ matrix.db }}-envelope-${{ matrix.envelope }}
+          path: logs/

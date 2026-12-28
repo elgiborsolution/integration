@@ -7,3 +7,4 @@ app/storage/fonts/
 app/.env
 app/storage/framework/testing-bni-pub.pem
 pilot/
+pilot-report/
