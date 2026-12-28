@@ -56,7 +56,8 @@ case "${1:-}" in
     t=$(date +%s%N); gen esol:make-module modules/salesman.yaml --no-ansi | tee logs/pilot-generate.log
     echo "[pilot] module-kit $kit, starter $STARTER_REF ($(git -C $APP rev-parse --short HEAD)): generated in $(ms $t) ms"
     gen esol:make-module modules/salesman.yaml --no-ansi > logs/pilot-generate-2.log
-    if grep -Eq '\| (create|overwrite) ' logs/pilot-generate-2.log; then echo "[pilot] second run is not a no-op"; exit 1; fi
+    # Any plan row other than "unchanged" (create/overwrite/register/...) means the re-run is not a no-op.
+    if grep -E '^\| [a-z]+ ' logs/pilot-generate-2.log | grep -vq '^| unchanged '; then echo "[pilot] second run is not a no-op"; exit 1; fi
     git -C $APP add -A && git -C $APP diff --cached --stat | tail -1 | sed 's/^/[pilot] generated + fixture: /'
     exit 0 ;;
   sqlite) DBENV="-e DB_CONNECTION=sqlite -e DB_DATABASE=database/pilot.sqlite"; : > $APP/database/pilot.sqlite
