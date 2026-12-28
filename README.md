@@ -13,3 +13,10 @@ all packages together and runs a feature suite against MySQL 8.4 and PostgreSQL 
 CI (`.github/workflows/integration.yml`) runs nightly, on demand (workflow_dispatch) and on PRs, cloning each
 package's `main` (`master` for loki-logging) from GitHub. Locally the harness runs in podman
 (`docker/Containerfile`); `EXTRA_XENV="-e ELGIBOR_RESPONSE_ENVELOPE=true" ./run.sh pgsql` for envelope on.
+
+`salesman-pilot.sh` (E6 pilot, CI job `salesman-pilot`): a fresh laravel-starter (main, its `composer.lock`) generates
+`modules/salesman.yaml` with `esol:make-module` (lookup models from laravel-module-kit's `fixture/` at the installed
+version), checks that a second run writes nothing, then runs the README migrate / sync-permissions / sync-menu /
+workflow-seeder steps and the generated tests (`tests/Feature/Modules`) on SQLite, MySQL 8.4 and PostgreSQL 16, envelope
+off and on. Locally: `./salesman-pilot.sh setup`, then `./salesman-pilot.sh sqlite|mysql|pgsql` (database `pilot`
+in the harness containers; lock with `flock -o .harness.lock`).
