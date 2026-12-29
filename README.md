@@ -6,6 +6,8 @@ all packages together and runs a feature suite against MySQL 8.4 and PostgreSQL 
 
 - `packages.txt` - package repos and the branch under test (installed from `pkgs/` via a composer path repo);
   support, attachments and documents get version 1.x-dev via the path repo `versions` option.
+- Temporary: `laravel-accounting` is tested from its unreleased `next/5.0` branch (5.0 release candidate). Re-pin it to
+  `origin/main` once laravel-accounting 5.0.0 is tagged and merged to main.
 - `run.sh refresh` - snapshot the branches into `pkgs/`, `composer update`, copy new migrations of publish-only packages.
 - `run.sh mysql|pgsql [phpunit args]` - fresh DB, raw package migrate (findings in `logs/migrate-raw-*.log`),
   migrate (with `overrides/migrations` only if the raw migrate fails, or `OVERRIDES=1`), then phpunit.
