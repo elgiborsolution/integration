@@ -1,6 +1,6 @@
 laravel-auth origin/main
 laravel-2fa origin/main
-laravel-accounting origin/next/5.0
+laravel-accounting origin/main
 laravel-inventory origin/main
 laravel-approval-flow origin/main
 laravel-form-builder origin/main
